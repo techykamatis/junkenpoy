@@ -1,6 +1,16 @@
 # Junk En Poy — Website
 
-Single self-contained marketing site for Junk En Poy. 
+Marketing site for Junk En Poy, hosted on GitHub Pages.
+
+## Editing
+
+The site is built from `src/`. `index.html`, `assets/app.js` and `assets/img/` are generated, so don't edit them by hand.
+
+- `src/*.jsx`: the sections of the page
+- `src/images/`: full-size originals (the build makes the WebP copies)
+- `src/index.html`, `src/site.css`: page shell, meta tags, crawler text and styles
+
+After a change, run `npm install` once, then `npm run build`, and commit the result.
 
 # Fun Fact
 `llms.txt` is a plain-text file you put at the root of your website (e.g. `<website>/llms.txt`).
