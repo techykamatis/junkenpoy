@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Read/write the assets inside the single-file bundle (index.html).
+"""Read/write the assets inside the single-file bundle (src/bundle.html).
 
-The deployed site is one self-contained file: a loading shell plus a
+src/bundle.html is the editable source of the site: a loading shell plus a
 `__bundler/manifest` script holding every asset as
 {uuid: {mime, compressed, data(base64)}} — JS/JSX sources, fonts, and photos
-alike. Editing the site therefore means patching entries in that manifest,
-not editing loose files (there are none; junkenpoy-ui-kits/website has only a
-stale dist).
+alike. Editing the site means patching entries in that manifest, then running
+tools/build.py, which generates what visitors actually load (index.html and
+assets/site/). Never edit those two by hand.
 
   python3 tools/bundle.py list                    # inventory
   python3 tools/bundle.py get <uuid-prefix> [out] # decode one asset
@@ -15,6 +15,7 @@ stale dist).
   python3 tools/bundle.py resource <id> <file>    # add asset AND register it as
                                                   # window.__resources[<id>], which
                                                   # is how components reference photos
+  python3 tools/build.py                          # then rebuild the site
 """
 import base64
 import gzip
@@ -25,7 +26,7 @@ import uuid
 import zlib
 from pathlib import Path
 
-INDEX = Path(__file__).resolve().parent.parent / "index.html"
+INDEX = Path(__file__).resolve().parent.parent / "src" / "bundle.html"
 MANIFEST_RE = re.compile(r'(<script type="__bundler/manifest">)(.*?)(</script>)', re.S)
 EXT_RES_RE = re.compile(r'(<script type="__bundler/ext_resources">)(.*?)(</script>)', re.S)
 

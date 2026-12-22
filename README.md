@@ -2,6 +2,19 @@
 
 Single self-contained marketing site for Junk En Poy. 
 
+## Editing
+
+`index.html` and `assets/site/` are generated, so don't edit them by hand. The source is `src/bundle.html`, a single file holding the site's scripts, photos and fonts.
+
+```bash
+python3 tools/bundle.py list                  # what's in the bundle
+python3 tools/bundle.py get <uuid> file.jsx   # take a file out, edit it
+python3 tools/bundle.py put <uuid> file.jsx   # put it back
+python3 tools/build.py                        # rebuild the site (needs Pillow and node)
+```
+
+Commit the source and the generated files together.
+
 # Fun Fact
 `llms.txt` is a plain-text file you put at the root of your website (e.g. `<website>/llms.txt`).
 
